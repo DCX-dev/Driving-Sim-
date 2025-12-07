@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://jailscene123"]
+
+[ext_resource type="Script" uid="uid://dgb1fnjfuxa3i" path="res://src/world/JailGameplay.gd" id="1_jail"]
+
+[node name="JailScene" type="Node3D"]
+script = ExtResource("1_jail")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 10, 0)
+
+[node name="Cell" type="CSGBox3D" parent="."]
+use_collision = true
+flip_faces = true
+size = Vector3(5, 4, 5)
+
+[node name="LunchRoom" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+use_collision = true
+flip_faces = true
+size = Vector3(10, 4, 10)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

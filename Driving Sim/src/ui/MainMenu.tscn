@@ -1,0 +1,185 @@
+[gd_scene load_steps=3 format=3 uid="uid://mainmenu123"]
+
+[ext_resource type="Script" uid="uid://cspl58lv18s51" path="res://src/ui/MainMenu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://b8j41lg0p1ibk" path="res://src/autos/ProceduralCarMesh.gd" id="2_carmesh"]
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("car_display_point", "play_button", "buy_button", "challenges_button", "car_name_label", "car_price_label", "money_label", "coins_label", "xp_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+car_display_point = NodePath("SubViewportContainer/SubViewport/CarDisplay/Pivot")
+play_button = NodePath("UI/VBoxContainer/PlayButton")
+buy_button = NodePath("UI/VBoxContainer/BuyButton")
+challenges_button = NodePath("UI/VBoxContainer/ChallengesButton")
+car_name_label = NodePath("UI/VBoxContainer/CarName")
+car_price_label = NodePath("UI/VBoxContainer/CarPrice")
+money_label = NodePath("UI/StatsContainer/MoneyLabel")
+coins_label = NodePath("UI/StatsContainer/CoinsLabel")
+xp_label = NodePath("UI/StatsContainer/XPLabel")
+
+[node name="BG" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(600, 400)
+render_target_update_mode = 4
+
+[node name="CarDisplay" type="Node3D" parent="SubViewportContainer/SubViewport"]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/CarDisplay"]
+transform = Transform3D(0.707107, -0.241845, 0.664463, 0, 0.939693, 0.34202, -0.707107, -0.241845, 0.664463, 4, 2.5, 4)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/CarDisplay"]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+
+[node name="Pivot" type="Node3D" parent="SubViewportContainer/SubViewport/CarDisplay"]
+script = ExtResource("2_carmesh")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 440.0
+offset_bottom = 112.0
+theme_override_font_sizes/font_size = 48
+text = "Driving Sim™"
+
+[node name="VersionLabel" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 110.0
+offset_right = 200.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "v3.0 (Economy Update)"
+
+[node name="StatsContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = 180.0
+grow_horizontal = 0
+
+[node name="MoneyLabel" type="Label" parent="UI/StatsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 1, 0.2, 1)
+theme_override_font_sizes/font_size = 32
+text = "Money: $500"
+horizontal_alignment = 2
+
+[node name="CoinsLabel" type="Label" parent="UI/StatsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Coins: 0"
+horizontal_alignment = 2
+
+[node name="XPLabel" type="Label" parent="UI/StatsContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.6, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "XP: 0 (Speed +0%)"
+horizontal_alignment = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -120.0
+offset_right = -40.0
+offset_bottom = 220.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="CarName" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Starter Car"
+horizontal_alignment = 1
+
+[node name="CarPrice" type="Label" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "$0 + 0 Coins"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "BUY CAR"
+
+[node name="PlayButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "DRIVE!"
+
+[node name="ChallengesButton" type="Button" parent="UI/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "JOBS & CHALLENGES"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="PrevButton" type="Button" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = " < PREV "
+
+[node name="VSeparator" type="VSeparator" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="NextButton" type="Button" parent="UI/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = " NEXT > "
+
+[connection signal="pressed" from="UI/VBoxContainer/BuyButton" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/ChallengesButton" to="." method="_on_challenges_button_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/PrevButton" to="." method="_on_prev_car_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/HBoxContainer/NextButton" to="." method="_on_next_car_pressed"]

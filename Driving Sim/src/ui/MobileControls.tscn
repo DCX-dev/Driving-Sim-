@@ -1,0 +1,127 @@
+[gd_scene load_steps=5 format=3 uid="uid://bevj32v3me1j7"]
+
+[sub_resource type="Gradient" id="Gradient_gas"]
+colors = PackedColorArray(0, 0.6, 0.1, 0.5, 0, 1, 0.2, 0.8)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gas"]
+gradient = SubResource("Gradient_gas")
+width = 120
+height = 120
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Gradient" id="Gradient_brake"]
+colors = PackedColorArray(0.6, 0.1, 0, 0.5, 1, 0.2, 0, 0.8)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_brake"]
+gradient = SubResource("Gradient_brake")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="MobileControls" type="CanvasLayer"]
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GasButton" type="TouchScreenButton" parent="Control"]
+position = Vector2(-160, -200)
+texture_normal = SubResource("GradientTexture2D_gas")
+action = "ui_up"
+visibility_mode = 1
+
+[node name="GasLabel" type="Label" parent="Control/GasButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "GAS"
+
+[node name="BrakeButton" type="TouchScreenButton" parent="Control"]
+position = Vector2(-300, -150)
+texture_normal = SubResource("GradientTexture2D_brake")
+action = "ui_down"
+visibility_mode = 1
+
+[node name="BrakeLabel" type="Label" parent="Control/BrakeButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "BRK"
+
+[node name="LeftButton" type="TouchScreenButton" parent="Control"]
+position = Vector2(40, -180)
+rotation = 1.5708
+texture_normal = SubResource("GradientTexture2D_brake")
+action = "ui_left"
+visibility_mode = 1
+
+[node name="LeftLabel" type="Label" parent="Control/LeftButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5708
+theme_override_font_sizes/font_size = 32
+text = "<"
+
+[node name="RightButton" type="TouchScreenButton" parent="Control"]
+position = Vector2(180, -180)
+rotation = 1.5708
+texture_normal = SubResource("GradientTexture2D_brake")
+action = "ui_right"
+visibility_mode = 1
+
+[node name="RightLabel" type="Label" parent="Control/RightButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -1.5708
+theme_override_font_sizes/font_size = 32
+text = ">"
+

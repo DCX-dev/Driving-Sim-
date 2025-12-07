@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://cityscene123"]
+
+[ext_resource type="Script" uid="uid://sk4o27csbjit" path="res://src/world/CityGenerator.gd" id="1_citygen"]
+[ext_resource type="Environment" uid="uid://defaultenv" path="res://default_env.tres" id="2_env"]
+
+[node name="CityScene" type="Node3D"]
+script = ExtResource("1_citygen")
+map_size = null
+block_size = null
+road_width = null
+building_height_min = null
+building_height_max = null
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="FallbackCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 30, 20)
+current = true
+
+[node name="SafetyFloor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+use_collision = true
+size = Vector3(2000, 1, 2000)
